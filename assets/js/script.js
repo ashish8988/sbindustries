@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", async () => {
+async function initializeWebsite() {
 
   // Load shared website components
   async function loadComponent(selector, file) {
@@ -10,16 +10,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!response.ok) throw new Error(`Unable to load ${file}`);
       target.innerHTML = await response.text();
     } catch (error) {
-      console.error(error);
+      console.error(`Component loading failed: ${file}`, error);
     }
   }
 
   await Promise.all([
-    loadComponent("#globalHeader", "components/header.html"),
-    loadComponent("#globalFooter", "components/footer.html")
+    loadComponent("#globalHeader", "/components/header.html"),
+    loadComponent("#globalFooter", "/components/footer.html")
   ]);
 
-  // Automatically highlight current page
+  // Highlight current page
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
   document.querySelectorAll(".main-nav a").forEach(link => {
@@ -134,5 +134,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }, { passive: true });
   }
+}
 
-});
+// Run whether DOMContentLoaded has fired or not
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeWebsite, { once: true });
+} else {
+  initializeWebsite();
+}
