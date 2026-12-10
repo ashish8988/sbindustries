@@ -1,4 +1,32 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+
+  // Load shared website components
+  async function loadComponent(selector, file) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+
+    try {
+      const response = await fetch(file);
+      if (!response.ok) throw new Error(`Unable to load ${file}`);
+      target.innerHTML = await response.text();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  await Promise.all([
+    loadComponent("#globalHeader", "components/header.html"),
+    loadComponent("#globalFooter", "components/footer.html")
+  ]);
+
+  // Automatically highlight current page
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const linkPage = link.getAttribute("href");
+    link.classList.toggle("active", linkPage === currentPage);
+  });
+
   // Mobile navigation
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
@@ -46,12 +74,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ".contact-content"
   ];
 
-  const revealElements = document.querySelectorAll(
-    revealSelectors.join(", ")
-  );
+  const revealElements = document.querySelectorAll(revealSelectors.join(", "));
 
   revealElements.forEach((element, index) => {
     element.classList.add("reveal");
+
     if (element.classList.contains("product-card")) {
       element.style.setProperty("--reveal-delay", `${(index % 3) * 100}ms`);
     }
@@ -79,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach(element => observer.observe(element));
   }
 
-  // Subtle movement on large visual sections
+  // Parallax movement
   if (!reducedMotion) {
     const movingImages = document.querySelectorAll(
       ".intro-visual-image, .application-image"
@@ -107,4 +134,5 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, { passive: true });
   }
+
 });

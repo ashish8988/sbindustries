@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request a quotation for rubber O-rings, gaskets, washers, seals and custom rubber components from SB Industries.">
+  <title>Request a Quote | SB Industries</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div id="globalHeader"></div>
+
+  <main>
+
+    <!-- Quote Hero -->
+    <section class="quote-hero">
+      <div class="quote-hero-content">
+        <span class="section-kicker">REQUEST A QUOTE</span>
+        <h1>Tell us what you <span>need.</span></h1>
+        <p>
+          Share your product requirements, specifications and quantities.
+          Our team can use these details to understand your enquiry.
+        </p>
+      </div>
+      <div class="quote-hero-side">
+        <span>SB INDUSTRIES</span>
+        <p>QUALITY · PRECISION · TRUST</p>
+      </div>
+    </section>
+
+    <!-- Quote Form -->
+    <section class="quote-main">
+
+      <div class="quote-sidebar">
+        <span class="section-kicker">YOUR REQUIREMENT</span>
+        <h2>Let's understand your project.</h2>
+        <p>
+          Provide as much information as you can. Drawings, dimensions,
+          material preferences and quantity details can help us understand
+          your requirement more clearly.
+        </p>
+
+        <div class="quote-sidebar-item">
+          <span>01</span>
+          <div>
+            <h3>Your Details</h3>
+            <p>Contact and company information.</p>
+          </div>
+        </div>
+
+        <div class="quote-sidebar-item">
+          <span>02</span>
+          <div>
+            <h3>Product Details</h3>
+            <p>Component, material and quantity.</p>
+          </div>
+        </div>
+
+        <div class="quote-sidebar-item">
+          <span>03</span>
+          <div>
+            <h3>Specifications</h3>
+            <p>Drawings, dimensions and application.</p>
+          </div>
+        </div>
+
+        <div class="quote-sidebar-note">
+          <strong>Have a drawing or sample?</strong>
+          <p>You can attach a reference file to help explain your requirements.</p>
+        </div>
+      </div>
+
+      <div class="quote-form-panel">
+        <form class="sb-quote-form" id="quoteForm" action="send-enquiry.php" method="POST" enctype="multipart/form-data">
+
+          <!-- Contact Details -->
+          <div class="quote-form-section">
+            <div class="quote-section-heading">
+              <span>01</span>
+              <div>
+                <h2>Contact Information</h2>
+                <p>Tell us how we can reach you.</p>
+              </div>
+            </div>
+
+            <div class="quote-fields-grid">
+              <div class="quote-field">
+                <label for="quoteName">Full Name *</label>
+                <input type="text" id="quoteName" name="name" placeholder="Your full name" required>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteCompany">Company Name</label>
+                <input type="text" id="quoteCompany" name="company" placeholder="Your company name">
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteEmail">Business Email *</label>
+                <input type="email" id="quoteEmail" name="email" placeholder="name@company.com" required>
+              </div>
+
+              <div class="quote-field">
+                <label for="quotePhone">Phone Number *</label>
+                <input type="tel" id="quotePhone" name="phone" placeholder="Your phone number" required>
+              </div>
+
+              <div class="quote-field quote-field-full">
+                <label for="quoteCountry">Country / Location</label>
+                <input type="text" id="quoteCountry" name="country" placeholder="Your country or location">
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="quote-form-section">
+            <div class="quote-section-heading">
+              <span>02</span>
+              <div>
+                <h2>Product Requirements</h2>
+                <p>Tell us about the component you are looking for.</p>
+              </div>
+            </div>
+
+            <div class="quote-fields-grid">
+              <div class="quote-field">
+                <label for="quoteProduct">Product Type *</label>
+                <select id="quoteProduct" name="product" required>
+                  <option value="">Select product</option>
+                  <option>Rubber O-Rings</option>
+                  <option>Rubber Gaskets</option>
+                  <option>Rubber Washers</option>
+                  <option>Rubber Bushes</option>
+                  <option>Rubber Seals</option>
+                  <option>Custom Rubber Components</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteMaterial">Material Preference</label>
+                <select id="quoteMaterial" name="material">
+                  <option value="">Select material</option>
+                  <option>EPDM</option>
+                  <option>Silicone</option>
+                  <option>Other</option>
+                  <option>Not Sure / Need Assistance</option>
+                </select>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteQuantity">Required Quantity *</label>
+                <input type="number" id="quoteQuantity" name="quantity" min="1" placeholder="Enter quantity" required>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteUnit">Quantity Unit</label>
+                <select id="quoteUnit" name="unit">
+                  <option>Pieces</option>
+                  <option>Sets</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteTimeline">Required Timeline</label>
+                <select id="quoteTimeline" name="timeline">
+                  <option value="">Select timeline</option>
+                  <option>As soon as possible</option>
+                  <option>Within 2–4 weeks</option>
+                  <option>Within 1–3 months</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+
+              <div class="quote-field">
+                <label for="quoteOrder">Order Type</label>
+                <select id="quoteOrder" name="orderType">
+                  <option value="">Select order type</option>
+                  <option>One-time requirement</option>
+                  <option>Recurring requirement</option>
+                  <option>Bulk requirement</option>
+                  <option>Sample / Initial enquiry</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specifications -->
+          <div class="quote-form-section">
+            <div class="quote-section-heading">
+              <span>03</span>
+              <div>
+                <h2>Technical Specifications</h2>
+                <p>Share dimensions, drawings or other useful details.</p>
+              </div>
+            </div>
+
+            <div class="quote-fields-grid">
+              <div class="quote-field quote-field-full">
+                <label for="quoteDimensions">Dimensions / Specifications</label>
+                <textarea id="quoteDimensions" name="dimensions" rows="3" placeholder="Enter dimensions, thickness, size or other specifications..."></textarea>
+              </div>
+
+              <div class="quote-field quote-field-full">
+                <label for="quoteApplication">Application / Intended Use</label>
+                <textarea id="quoteApplication" name="application" rows="3" placeholder="Tell us where or how the component will be used..."></textarea>
+              </div>
+
+              <div class="quote-field quote-field-full">
+                <label for="quoteFile">Upload Drawing / Reference File</label>
+                <input type="file" id="quoteFile" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.step,.stp">
+                <small class="quote-file-note">Accepted formats: PDF, JPG, PNG, DWG, DXF, STEP. Your file will be securely submitted with your quote request.</small>
+              </div>
+
+              <div class="quote-field quote-field-full">
+                <label for="quoteMessage">Additional Message</label>
+                <textarea id="quoteMessage" name="message" rows="4" placeholder="Anything else we should know about your requirement?"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-submit-area">
+            <p>Fields marked with * are required.</p>
+            <button type="submit" class="quote-submit">
+              Submit Quote Request <span>↗</span>
+            </button>
+            <small>Your quote request will be sent securely to our team.</small>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="globalFooter"></div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

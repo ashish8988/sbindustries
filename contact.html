@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact SB Industries for rubber component enquiries, product information and quotations.">
+  <title>Contact Us | SB Industries</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div id="globalHeader"></div>
+
+  <main>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+      <div class="contact-hero-content">
+        <span class="section-kicker">GET IN TOUCH</span>
+        <h1>Let's start a <span>conversation.</span></h1>
+        <p>
+          Have a product requirement, a question or a project in mind?
+          We'd be glad to hear from you.
+        </p>
+      </div>
+      <div class="contact-hero-note">
+        <span>SB INDUSTRIES</span>
+        <p>QUALITY · PRECISION · TRUST</p>
+      </div>
+    </section>
+
+    <!-- Contact Information & Form -->
+    <section class="contact-main">
+
+      <div class="contact-details">
+        <span class="section-kicker">CONTACT INFORMATION</span>
+        <h2>We're here to help with your requirements.</h2>
+        <p class="contact-details-intro">
+          Reach out to discuss rubber components, product specifications,
+          material options or quotation requirements.
+        </p>
+
+        <div class="contact-detail-item">
+          <span class="contact-detail-icon">✉</span>
+          <div>
+            <span class="contact-detail-label">EMAIL</span>
+            <h3>Email address</h3>
+            <p>Contact details to be updated</p>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <span class="contact-detail-icon">↗</span>
+          <div>
+            <span class="contact-detail-label">PHONE</span>
+            <h3>Phone number</h3>
+            <p>Contact details to be updated</p>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <span class="contact-detail-icon">⌖</span>
+          <div>
+            <span class="contact-detail-label">LOCATION</span>
+            <h3>Business address</h3>
+            <p>Location details to be updated</p>
+          </div>
+        </div>
+
+        <div class="contact-side-note">
+          <span>QUALITY · PRECISION · TRUST</span>
+          <p>Every good partnership begins with a conversation.</p>
+        </div>
+      </div>
+
+      <div class="contact-form-panel">
+        <span class="section-kicker">SEND AN ENQUIRY</span>
+        <h2>Tell us what you need.</h2>
+        <p>Share a few details and we'll have the information needed to understand your enquiry.</p>
+
+        <form class="sb-contact-form" id="contactForm" action="send-enquiry.php" method="POST">
+
+          <div class="contact-form-row">
+            <div class="contact-field">
+              <label for="contactName">Full Name *</label>
+              <input type="text" id="contactName" name="name" placeholder="Your name" required>
+            </div>
+            <div class="contact-field">
+              <label for="contactCompany">Company Name</label>
+              <input type="text" id="contactCompany" name="company" placeholder="Your company">
+            </div>
+          </div>
+
+          <div class="contact-form-row">
+            <div class="contact-field">
+              <label for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" name="email" placeholder="name@company.com" required>
+            </div>
+            <div class="contact-field">
+              <label for="contactPhone">Phone Number *</label>
+              <input type="tel" id="contactPhone" name="phone" placeholder="Your phone number" required>
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <label for="contactSubject">Enquiry Type *</label>
+            <select id="contactSubject" name="subject" required>
+              <option value="">Select an enquiry type</option>
+              <option>Product Enquiry</option>
+              <option>Custom Rubber Components</option>
+              <option>Material Information</option>
+              <option>Bulk Order Enquiry</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="contact-field">
+            <label for="contactMessage">Your Message *</label>
+            <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us about your requirements..." required></textarea>
+          </div>
+
+          <button type="submit" class="contact-submit">
+            Submit Enquiry <span>↗</span>
+          </button>
+
+          <p class="contact-form-note">
+            Your enquiry will be sent securely to our team.
+          </p>
+
+        </form>
+      </div>
+
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-bottom-cta">
+      <span class="section-kicker">HAVE A SPECIFIC REQUIREMENT?</span>
+      <h2>Let's find the right component for your application.</h2>
+      <a href="quote.html" class="footer-cta">Request a Quote <span>↗</span></a>
+    </section>
+
+  </main>
+
+  <div id="globalFooter"></div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

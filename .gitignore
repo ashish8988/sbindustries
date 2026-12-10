@@ -1,0 +1,13 @@
+# Private SMTP credentials
+/private/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local dependencies
+/vendor/
+
+# Local development files
+.DS_Store
