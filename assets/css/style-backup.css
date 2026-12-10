@@ -1,0 +1,692 @@
+/* =========================================
+   SB INDUSTRIES - MAIN STYLESHEET
+   ========================================= */
+
+/* 1. Global Settings */
+
+:root {
+    --navy: #102b46;
+    --navy-dark: #091d31;
+    --charcoal: #252d36;
+    --grey: #687481;
+    --light-grey: #f3f5f7;
+    --white: #ffffff;
+    --border: #e1e6eb;
+    --accent: #477da9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+
+/* 2. Header and Navigation */
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.logo-text strong {
+    color: var(--navy);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.logo-text small {
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    margin-top: 4px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.main-nav a {
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--accent);
+}
+
+.main-nav .nav-cta {
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 17px;
+}
+
+.main-nav .nav-cta:hover {
+    background: var(--navy-dark);
+    color: var(--white);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--navy);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* 3. Hero Section */
+
+.hero-section {
+    background: var(--light-grey);
+    overflow: hidden;
+}
+
+.hero-content {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.hero-text h1 {
+    color: var(--navy-dark);
+    font-size: clamp(38px, 5vw, 59px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 23px;
+}
+
+.hero-text h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero-text > p {
+    max-width: 540px;
+    color: var(--grey);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 13px 23px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--navy-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    color: var(--navy);
+    border-color: var(--navy);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.hero-visual {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    min-height: 370px;
+    background:
+        linear-gradient(145deg, rgba(9, 29, 49, 0.94), rgba(30, 69, 101, 0.84)),
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(255,255,255,0.04) 20px,
+            rgba(255,255,255,0.04) 40px
+        );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-align: center;
+    border: 12px solid var(--white);
+    box-shadow: 0 20px 50px rgba(9, 29, 49, 0.12);
+}
+
+.hero-image-placeholder span {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.hero-image-placeholder p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #d7e3ee;
+}
+
+
+/* 4. Introduction Section */
+
+.intro-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.intro-content h2,
+.section-heading h2 {
+    color: var(--navy-dark);
+    font-size: clamp(29px, 3vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.intro-content p {
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.text-link:hover {
+    color: var(--navy-dark);
+}
+
+
+/* 5. Product Section */
+
+.products-section {
+    background: var(--light-grey);
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 42px;
+}
+
+.section-heading > p {
+    color: var(--grey);
+    font-size: 15px;
+    margin-top: 14px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 30px;
+    min-height: 240px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(16, 43, 70, 0.08);
+}
+
+.product-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #eaf0f5;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 23px;
+}
+
+.product-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 68px;
+    margin-bottom: 15px;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+/* 6. Why Choose Us */
+
+.why-section {
+    background: var(--white);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.benefit-item {
+    border-top: 2px solid var(--navy);
+    padding-top: 22px;
+}
+
+.benefit-item > span {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.benefit-item h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.benefit-item p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* 7. Call to Action */
+
+.cta-section {
+    background: var(--navy);
+    padding: 65px 0;
+}
+
+.cta-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.cta-content .eyebrow {
+    color: #b8d2e7;
+}
+
+.cta-content h2 {
+    max-width: 650px;
+    color: var(--white);
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.cta-content p {
+    color: #d0dce6;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--navy);
+    flex-shrink: 0;
+}
+
+.btn-light:hover {
+    background: #eaf0f5;
+    transform: translateY(-2px);
+}
+
+
+/* 8. Footer */
+
+.site-footer {
+    background: var(--navy-dark);
+    color: var(--white);
+    padding-top: 65px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 50px;
+}
+
+.footer-logo .logo-mark {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.footer-logo .logo-text strong {
+    color: var(--white);
+}
+
+.footer-logo .logo-text small {
+    color: #b8c8d6;
+}
+
+.footer-brand > p {
+    max-width: 330px;
+    color: #b8c8d6;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 22px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    color: var(--white);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.footer-links a {
+    color: #b8c8d6;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    min-height: 65px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: #9fb1c0;
+    font-size: 11px;
+}
+
+
+/* 9. Responsive Design - Tablet */
+
+@media (max-width: 1000px) {
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* 10. Responsive Design - Mobile */
+
+@media (max-width: 760px) {
+    .header-content {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 12px 0;
+        font-size: 14px;
+    }
+
+    .main-nav .nav-cta {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 65px;
+        padding-bottom: 55px;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .hero-visual {
+        min-height: 270px;
+    }
+
+    .hero-image-placeholder {
+        min-height: 260px;
+    }
+
+    .intro-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* 11. Small Mobile Screens */
+
+@media (max-width: 480px) {
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .logo-mark {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .logo-text strong {
+        font-size: 15px;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        padding: 18px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
