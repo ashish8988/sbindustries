@@ -6,6 +6,16 @@ use PHPMailer\PHPMailer\PHPMailer;
 function respond(string $message, bool $success, int $status = 200): never
 {
     http_response_code($status);
+
+    if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'success' => $success,
+            'message' => $message
+        ]);
+        exit;
+    }
+
     $title = $success ? 'Submission received' : 'Unable to submit';
     $color = $success ? '#176b45' : '#a12b2b';
 
@@ -27,7 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 require __DIR__ . '/vendor/autoload.php';
 
-$configPath = __DIR__ . '/private/mail-config.php';
+$configPath = dirname(__DIR__) . '/private/mail-config.php';
+if (!is_file($configPath)) {
+    $configPath = __DIR__ . '/private/mail-config.php';
+}
 
 if (!is_file($configPath)) {
     error_log('SB Industries: SMTP configuration file is missing.');
